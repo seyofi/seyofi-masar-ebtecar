@@ -31,7 +31,7 @@
     var secIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting && map[en.target.id]) setActive(en.target.id); });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['home', 'about', 'services', 'works', 'projects', 'qualified'].forEach(function (id) {
+    ['home', 'about', 'services', 'works', 'projects', 'qualified', 'contact-box'].forEach(function (id) {
       var el = document.getElementById(id); if (el) secIO.observe(el);
     });
   }
@@ -80,17 +80,38 @@
     }
   }
 
+  /* services: the "more" button opens the project stages */
+  var moreBtn = $('#svc-more-btn'), more = $('#svc-more');
+  if (moreBtn && more) {
+    moreBtn.addEventListener('click', function () {
+      var open = more.hidden;
+      more.hidden = !open;
+      moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { more.focus({ preventScroll: true }); more.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' }); }
+    });
+  }
+
   /* contact box: builds a ready message for WhatsApp or e-mail; nothing is sent or stored by this page */
   var form = $('#cform');
   if (form) {
-    var fName = $('#cf-name'), fPhone = $('#cf-phone'), fMsg = $('#cf-msg'), err = $('#cf-err'), status = $('#cf-status');
+    var en = document.documentElement.lang === 'en';
+    var T = en ? {
+      hello: 'Hello,', name: 'Name: ', phone: 'Phone: ', type: 'Request: ', subject: 'Enquiry',
+      wa: 'Your message is ready in WhatsApp. If the app did not open, copy the text and send it to 0555588065.',
+      mail: 'Your message is ready in your mail program. If it did not open, write to '
+    } : {
+      hello: 'مرحبًا،', name: 'الاسم: ', phone: 'الجوال: ', type: 'نوع الطلب: ', subject: 'استفسار',
+      wa: 'جُهّزت رسالتك في واتساب. إن لم يُفتح التطبيق فانسخ النص وأرسله على 0555588065.',
+      mail: 'جُهّزت رسالتك في برنامج البريد. إن لم يُفتح فاكتب إلى '
+    };
+    var fType = $('#cf-type'), fName = $('#cf-name'), fPhone = $('#cf-phone'), fMsg = $('#cf-msg'), err = $('#cf-err'), status = $('#cf-status');
     var WA = '966555588065', MAIL = 'info@masaralebtecar.sa';
     var compose = function () {
-      var lines = ['مرحبًا،'];
-      if (fName.value.trim()) lines.push('الاسم: ' + fName.value.trim());
-      if (fPhone.value.trim()) lines.push('الجوال: ' + fPhone.value.trim());
+      var lines = [T.hello, T.type + fType.value];
+      if (fName.value.trim()) lines.push(T.name + fName.value.trim());
+      if (fPhone.value.trim()) lines.push(T.phone + fPhone.value.trim());
       lines.push(fMsg.value.trim());
-      return lines.join('\n');
+      return lines.join(String.fromCharCode(10));
     };
     var valid = function () {
       var ok = fMsg.value.trim().length > 0;
@@ -105,12 +126,12 @@
       if (!valid()) return;
       var url = 'https://api.whatsapp.com/send/?phone=%2B' + WA + '&text=' + encodeURIComponent(compose()) + '&type=phone_number&app_absent=0';
       window.open(url, '_blank', 'noopener');
-      status.textContent = 'جُهّزت رسالتك في واتساب. إن لم يُفتح التطبيق فانسخ النص وأرسله على 0555588065.';
+      status.textContent = T.wa;
     });
     $('#cf-mail').addEventListener('click', function () {
       if (!valid()) return;
-      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('استفسار') + '&body=' + encodeURIComponent(compose());
-      status.textContent = 'جُهّزت رسالتك في برنامج البريد. إن لم يُفتح فاكتب إلى ' + MAIL + '.';
+      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(T.subject) + '&body=' + encodeURIComponent(compose());
+      status.textContent = T.mail + MAIL + '.';
     });
   }
 
@@ -119,7 +140,7 @@
   if (mapBtn && mapCard) {
     mapBtn.addEventListener('click', function () {
       var f = document.createElement('iframe');
-      f.title = 'خريطة الموقع';
+      f.title = document.documentElement.lang === 'en' ? 'Location map' : 'خريطة الموقع';
       f.src = 'https://maps-api-ssl.google.com/maps?hl=ar&ll=21.559204,39.21367&output=embed&q=21.559131,39.213349&z=18';
       f.loading = 'lazy';
       f.referrerPolicy = 'no-referrer-when-downgrade';
