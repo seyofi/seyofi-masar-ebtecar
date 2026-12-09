@@ -80,6 +80,40 @@
     }
   }
 
+  /* contact box: builds a ready message for WhatsApp or e-mail; nothing is sent or stored by this page */
+  var form = $('#cform');
+  if (form) {
+    var fName = $('#cf-name'), fPhone = $('#cf-phone'), fMsg = $('#cf-msg'), err = $('#cf-err'), status = $('#cf-status');
+    var WA = '966555588065', MAIL = 'info@masaralebtecar.sa';
+    var compose = function () {
+      var lines = ['مرحبًا،'];
+      if (fName.value.trim()) lines.push('الاسم: ' + fName.value.trim());
+      if (fPhone.value.trim()) lines.push('الجوال: ' + fPhone.value.trim());
+      lines.push(fMsg.value.trim());
+      return lines.join('\n');
+    };
+    var valid = function () {
+      var ok = fMsg.value.trim().length > 0;
+      err.hidden = ok;
+      fMsg.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok) { status.textContent = ''; fMsg.focus(); }
+      return ok;
+    };
+    fMsg.addEventListener('input', function () { if (!err.hidden && fMsg.value.trim()) valid(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!valid()) return;
+      var url = 'https://api.whatsapp.com/send/?phone=%2B' + WA + '&text=' + encodeURIComponent(compose()) + '&type=phone_number&app_absent=0';
+      window.open(url, '_blank', 'noopener');
+      status.textContent = 'جُهّزت رسالتك في واتساب. إن لم يُفتح التطبيق فانسخ النص وأرسله على 0555588065.';
+    });
+    $('#cf-mail').addEventListener('click', function () {
+      if (!valid()) return;
+      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('استفسار') + '&body=' + encodeURIComponent(compose());
+      status.textContent = 'جُهّزت رسالتك في برنامج البريد. إن لم يُفتح فاكتب إلى ' + MAIL + '.';
+    });
+  }
+
   /* map: the photo is shown first; the Google map loads only when asked */
   var mapBtn = $('#mapBtn'), mapCard = $('#mapCard');
   if (mapBtn && mapCard) {

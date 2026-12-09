@@ -209,6 +209,28 @@
 </main>
 
 <footer class="contact" id="contact" aria-label="العنوان والتواصل">
+  <div class="wrap">
+    <section class="panel cbox rv" id="contact-box" aria-labelledby="h-cbox">
+      <div class="cbox-head">
+        <h2 id="h-cbox" class="cbox-title">تواصل معنا</h2>
+        <p class="cbox-hint">اكتب رسالتك ثم اختر واتساب أو البريد الإلكتروني، فتُفتح رسالة جاهزة تراجعها وترسلها بنفسك. هذه الصفحة لا ترسل ولا تحفظ أي شيء.</p>
+      </div>
+      <form class="cform" id="cform" novalidate>
+        <div class="field"><label for="cf-name">الاسم</label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80"></div>
+        <div class="field"><label for="cf-phone">رقم الجوال</label><input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20"></div>
+        <div class="field wide">
+          <label for="cf-msg">الرسالة</label>
+          <textarea id="cf-msg" name="msg" rows="5" maxlength="1000" required aria-describedby="cf-err"></textarea>
+          <p class="err" id="cf-err" hidden>فضلًا اكتب رسالتك أولًا.</p>
+        </div>
+        <div class="actions wide">
+          <button class="btn" type="submit">إرسال عبر واتساب</button>
+          <button class="btn ghost" type="button" id="cf-mail">إرسال عبر البريد الإلكتروني</button>
+        </div>
+        <p class="status wide" id="cf-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
   <div class="wrap contact-grid">
     <div class="contact-info">
       <div class="panel rv">
@@ -236,7 +258,7 @@
 
   <div class="disclosure">
     <div class="wrap">
-      <p><strong>إشعار:</strong> هذه الصفحة إعادة تصميم تصورية أعدّتها SEYOFI لموقع <a href="https://www.masaralebtecar.sa/" target="_blank" rel="noopener noreferrer" dir="ltr">www.masaralebtecar.sa</a> القائم، لعرض شكل مقترح فقط. النصوص والصور والشعارات وبيانات التواصل مأخوذة من موقع العميل كما هي، والتغيير اقتصر على التصميم. لم تعتمد الشركة هذا التصميم، ولم تُستخدم أي صور مولّدة بالذكاء الاصطناعي. الصفحة غير مفهرسة في محركات البحث.</p>
+      <p><strong>إشعار:</strong> هذه الصفحة إعادة تصميم تصورية أعدّتها SEYOFI لموقع <a href="https://www.masaralebtecar.sa/" target="_blank" rel="noopener noreferrer" dir="ltr">www.masaralebtecar.sa</a> القائم، لعرض شكل مقترح فقط. النصوص والصور والشعارات وبيانات التواصل مأخوذة من موقع العميل كما هي، والتغيير اقتصر على التصميم، عدا صندوق «تواصل معنا» فهو إضافة من SEYOFI. لم تعتمد الشركة هذا التصميم، ولم تُستخدم أي صور مولّدة بالذكاء الاصطناعي. الصفحة غير مفهرسة في محركات البحث.</p>
       <p class="credit">© 2026 SEYOFI Intelligent Core · تصميم وبرمجة الواجهة والمشهد ثلاثي الأبعاد</p>
     </div>
   </div>

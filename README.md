@@ -16,7 +16,9 @@ Left out because they are Google Sites chrome, not content: the search box, "Goo
 The "المزيد" button on the engineering services block leads to a sub-page on the original site whose only content is its own title, so here it points to that same block.
 The Google map loads only when the pin button is pressed (no request to Google before that).
 
-Text check: a script compared every text fragment of the original pages (72 unique fragments) with this page; all are present. The only added text is the two notices and the credit line.
+Text check: a script compared every text fragment of the original pages (72 unique fragments) with this page; all are present. The only added text is the two notices, the credit line and the contact box below.
+
+**Contact box (added by SEYOFI, not on the original site).** A "تواصل معنا" form at the bottom: name, phone, message. It only builds a ready message and opens WhatsApp (to the number already published on the client's site) or the visitor's mail program (to the published e-mail). Nothing is sent or stored by the page, there is no server and no tracking; the visitor reviews and sends the message themselves.
 
 ## Quality
 

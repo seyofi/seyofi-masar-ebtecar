@@ -154,8 +154,27 @@ ul{padding:0;list-style:none}
 .disclosure a{color:var(--yellow-hi)}
 .credit{margin-top:.7rem;font-size:.95rem;color:#a9a597}
 
+/* ---------- contact box ---------- */
+.cbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.4rem,4vw,3.2rem);align-items:start;margin-bottom:clamp(2rem,5vw,3.5rem)}
+.cbox-title{font:700 clamp(2.2rem,5.5vw,3.8rem)/1.1 var(--display);color:#fff}
+.cbox-title::after{content:"";display:block;width:110px;height:8px;margin-top:.9rem;background:var(--yellow);border-radius:3px;box-shadow:0 0 24px rgba(242,185,12,.55)}
+.cbox-hint{margin-top:1.2rem;font-size:1.08rem;line-height:1.9;color:var(--muted)}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem}
+.field{display:grid;gap:.4rem}
+.wide{grid-column:1/-1}
+.field label{font-weight:700;color:var(--yellow-hi);font-size:1.05rem}
+.field input,.field textarea{width:100%;min-height:52px;padding:.8rem 1rem;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;font:400 1.15rem/1.6 var(--body);transition:border-color .2s,background .2s}
+.field textarea{resize:vertical;min-height:140px}
+.field input:hover,.field textarea:hover{border-color:rgba(242,185,12,.6)}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;background:rgba(255,255,255,.1)}
+.field [aria-invalid="true"]{border-color:#ff9b8a}
+.err{color:#ffb4a6;font-weight:700;font-size:1.02rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.status{min-height:1.6em;color:var(--yellow-hi);font-size:1.02rem}
+
 /* ---------- responsive ---------- */
 @media (max-width:980px){
+  .cbox{grid-template-columns:1fr}
   .hero-grid,.qr-in,.duo,.contact-grid,.svc-list .plate,.svc-list .plate.flip{grid-template-columns:1fr}
   .svc-list .plate.flip .plate-img{order:0}
   .hero{min-height:0}
@@ -176,6 +195,8 @@ ul{padding:0;list-style:none}
   .b2,.b3{aspect-ratio:4/3}
   .proj-name{padding-inline:1.2rem}
   .notice{font-size:.9rem;text-align:start}
+  .cform{grid-template-columns:1fr}
+  .actions .btn{width:100%;justify-content:center}
   .panel::before{top:1.2rem;bottom:1.2rem}
 }
 @media (hover:none){.tilt{transform:none!important}.js .rv.tilt{transform:translate3d(0,46px,0)!important}.js .rv.tilt.in{transform:none!important}}
