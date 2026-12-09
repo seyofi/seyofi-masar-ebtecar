@@ -24,7 +24,7 @@
     '#else',
     'precision mediump float;',
     '#endif',
-    'uniform vec2 R;uniform float T;uniform float S;uniform vec2 M;',
+    'uniform vec2 R;uniform float T;uniform float S;uniform vec2 M;uniform vec2 L;',
     'const float CELL=5.0;',
     'const vec3 Y=vec3(.949,.725,.047);',
     'vec3 gC;vec3 gB;float gH;',
@@ -54,6 +54,7 @@
     '  float tz=-(S*170.+T*2.2);',
     '  vec3 ro=vec3(sin(T*.12+S*4.)*.9+M.x*1.0,6.+3.5*sin(S*3.14159)+sin(S*7.+T*.2)*.7-M.y*.8,tz);',
     '  vec3 ta=ro+vec3(sin(S*6.+T*.07)*5.+M.x*5.,-1.9+M.y*1.5,-16.);',
+    '  vec3 dd=ta-ro;float cy=cos(L.x),sy=sin(L.x);dd=vec3(cy*dd.x+sy*dd.z,dd.y+L.y*14.,-sy*dd.x+cy*dd.z);ta=ro+dd;',
     '  vec3 f=normalize(ta-ro);vec3 r=normalize(cross(f,vec3(0.,1.,0.)));vec3 u=cross(r,f);',
     '  vec3 rd=normalize(f+uv.x*r*1.05+uv.y*u*1.05);',
     '  float t=0.,glow=0.,hit=0.;',
@@ -137,11 +138,12 @@
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var uR = gl.getUniformLocation(prog, 'R'), uT = gl.getUniformLocation(prog, 'T'),
-      uS = gl.getUniformLocation(prog, 'S'), uM = gl.getUniformLocation(prog, 'M');
+      uS = gl.getUniformLocation(prog, 'S'), uM = gl.getUniformLocation(prog, 'M'), uL = gl.getUniformLocation(prog, 'L');
 
   var scale = reduced ? 0.8 : (coarse ? 0.55 : 0.7);
   var minScale = 0.3;
   var tgtS = 0, curS = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+  var ly = 0, lp = 0, tly = 0, tlp = 0; /* look direction (yaw, pitch): 360-degree explore mode and stage focus */
   var t0 = performance.now(), last = t0, ema = 16, slow = 0, raf = 0;
 
   function resize() {
@@ -159,6 +161,7 @@
     gl.uniform1f(uT, T);
     gl.uniform1f(uS, S);
     gl.uniform2f(uM, mx, my);
+    gl.uniform2f(uL, ly, lp);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function frame(now) {
@@ -170,6 +173,8 @@
     curS += (tgtS - curS) * (1 - Math.exp(-dt * 3.2));
     mx += (tmx - mx) * (1 - Math.exp(-dt * 3));
     my += (tmy - my) * (1 - Math.exp(-dt * 3));
+    ly += (tly - ly) * (1 - Math.exp(-dt * 4.5));
+    lp += (tlp - lp) * (1 - Math.exp(-dt * 4.5));
     draw((now - t0) / 1000 + 4, curS);
     raf = requestAnimationFrame(frame);
   }
@@ -185,6 +190,12 @@
     e.preventDefault(); cancelAnimationFrame(raf); stage.classList.add('no-gl');
   });
 
+  /* small API for app.js: turn the camera (yaw, pitch) smoothly, or step it */
+  window.MasarScene = {
+    look: function (y, p) { tly = y; tlp = Math.max(-0.6, Math.min(0.6, p || 0)); if (reduced) { ly = tly; lp = tlp; draw(3, 0.12); } },
+    nudge: function (dy, dp) { tly += dy; tlp = Math.max(-0.6, Math.min(0.6, tlp + dp)); if (reduced) { ly = tly; lp = tlp; draw(3, 0.12); } },
+    pose: function () { return { yaw: tly, pitch: tlp }; }
+  };
   window.__sceneDraw = function (T, S) { resize(); draw(T, S); }; /* hook for screenshots */
   resize();
   if (reduced) { draw(3, 0.12); }

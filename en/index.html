@@ -68,7 +68,8 @@
         <p class="lead rv" style="--d:.12s">It is one of the Saudi companies specialising in integrated engineering solutions. Its services include architectural, structural, electrical and mechanical consultancy, in addition to safety engineering and risk management. The company aims to deliver innovative engineering services that keep pace with urban development, focusing on quality and accuracy and following the highest safety standards in design and execution.</p>
         <p class="rv cta-row" style="--d:.24s"><a class="btn" href="#about">More details
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn ghost" href="#contact-box">Request a consultation or quote</a></p>
+          <a class="btn ghost" href="#contact-box">Request a consultation or quote</a>
+          <button class="btn ghost explore" type="button" id="explore-btn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><ellipse cx="12" cy="12" rx="10" ry="4.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Explore the scene in 360°</button></p>
       </div>
       <div class="hero-stack rv" style="--d:.18s">
         <div class="hs-card hs-banner tilt" data-tilt>
@@ -161,12 +162,13 @@
           <span class="prop">Proposed by SEYOFI</span>
           <h3 id="h-journey">Project stages with Masar Al Ebtecar</h3>
           <p class="note">A suggested arrangement of the company’s services as project stages, using the client’s own wording. To be reviewed and approved by the client.</p>
+          <p class="note hint">Press a stage to turn the camera in the city scene.</p>
           <ol class="steps">
-            <li><b>Engineering drawings</b><span>Design, execution and approval of engineering drawings across their various disciplines</span></li>
-            <li><b>Security and safety drawings</b><span>Design and approval of security and safety drawings in accordance with the requirements of Civil Defense and the competent authorities</span></li>
-            <li><b>Licences and certificates</b><span>Issuing licences, certificates and survey decisions of all kinds and purposes</span></li>
-            <li><b>Supervision of execution</b><span>Supervision contracts for execution, to ensure quality standards are applied at all stages of the project</span></li>
-            <li><b>Approval and handover</b><span>Approval, supervision and handover for all types of projects</span></li>
+            <li><button type="button" class="step" aria-pressed="false"><b>Engineering drawings</b><span>Design, execution and approval of engineering drawings across their various disciplines</span></button></li>
+            <li><button type="button" class="step" aria-pressed="false"><b>Security and safety drawings</b><span>Design and approval of security and safety drawings in accordance with the requirements of Civil Defense and the competent authorities</span></button></li>
+            <li><button type="button" class="step" aria-pressed="false"><b>Licences and certificates</b><span>Issuing licences, certificates and survey decisions of all kinds and purposes</span></button></li>
+            <li><button type="button" class="step" aria-pressed="false"><b>Supervision of execution</b><span>Supervision contracts for execution, to ensure quality standards are applied at all stages of the project</span></button></li>
+            <li><button type="button" class="step" aria-pressed="false"><b>Approval and handover</b><span>Approval, supervision and handover for all types of projects</span></button></li>
           </ol>
         </div>
 
@@ -357,6 +359,11 @@
     </div>
   </div>
 </footer>
+
+<div class="explore-ui" id="explore-ui" role="group" aria-label="Exploring the 3D scene" hidden>
+  <p class="explore-hint">Drag to look around · Arrow keys to move · Esc to go back</p>
+  <button class="btn" type="button" id="explore-close">Back to the page</button>
+</div>
 
 <a class="fab" href="https://api.whatsapp.com/send/?phone=%2B966555588065&amp;text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="../img/ico-whatsapp.webp" alt="" width="28" height="28"></a>
 

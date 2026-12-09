@@ -91,6 +91,59 @@
     });
   }
 
+  /* stage "visualizer": pressing a project stage turns the camera of the 3D city (idea from a Studio D case study) */
+  var scene = function () { return window.MasarScene; };
+  var steps = $$('.steps .step');
+  var yaws = [-1.15, -0.6, 0, 0.6, 1.15], pitches = [0.05, -0.08, 0.1, -0.08, 0.05];
+  function clearSteps() {
+    steps.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.parentNode.classList.remove('on'); });
+  }
+  steps.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      clearSteps();
+      if (on) { b.setAttribute('aria-pressed', 'true'); b.parentNode.classList.add('on'); }
+      if (scene()) scene().look(on ? yaws[i] : 0, on ? pitches[i] : 0);
+    });
+  });
+  if (moreBtn && more) moreBtn.addEventListener('click', function () { if (more.hidden) { clearSteps(); if (scene()) scene().look(0, 0); } });
+
+  /* 360-degree explore mode: the page fades out and the visitor drags to look around the 3D city */
+  var exBtn = $('#explore-btn'), exUi = $('#explore-ui'), exClose = $('#explore-close');
+  if (exBtn && exUi && exClose) {
+    var fades = $$('.notice, .top, main, footer, .fab'), root = document.documentElement;
+    var dragging = false, px = 0, py = 0, startPose = null;
+    var setExplore = function (on) {
+      root.classList.toggle('exploring', on);
+      exUi.hidden = !on;
+      fades.forEach(function (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+      if (on) { clearSteps(); exClose.focus(); }
+      else { if (scene()) scene().look(0, 0); exBtn.focus({ preventScroll: true }); }
+    };
+    exBtn.addEventListener('click', function () { setExplore(true); });
+    exClose.addEventListener('click', function () { setExplore(false); });
+    exUi.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      dragging = true; px = e.clientX; py = e.clientY; exUi.classList.add('drag');
+      try { exUi.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    exUi.addEventListener('pointermove', function (e) {
+      if (!dragging || !scene()) return;
+      scene().nudge((e.clientX - px) * 0.006, (e.clientY - py) * 0.003);
+      px = e.clientX; py = e.clientY;
+    });
+    var endDrag = function () { dragging = false; exUi.classList.remove('drag'); };
+    exUi.addEventListener('pointerup', endDrag);
+    exUi.addEventListener('pointercancel', endDrag);
+    addEventListener('keydown', function (e) {
+      if (exUi.hidden || !scene()) return;
+      var k = e.key;
+      if (k === 'Escape') { setExplore(false); return; }
+      var d = { ArrowLeft: [0.18, 0], ArrowRight: [-0.18, 0], ArrowUp: [0, 0.08], ArrowDown: [0, -0.08] }[k];
+      if (d) { e.preventDefault(); scene().nudge(d[0], d[1]); }
+    });
+  }
+
   /* contact box: builds a ready message for WhatsApp or e-mail; nothing is sent or stored by this page */
   var form = $('#cform');
   if (form) {

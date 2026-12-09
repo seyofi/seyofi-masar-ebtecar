@@ -35,6 +35,13 @@ Everything below is an addition that did **not** come from the client's site. On
 | Spelling and numbering | `وتحضى` → `وتحظى`, `الامير / الاقصى / الاول` → `الأمير / الأقصى / الأول`, and the missing "أولًا / ثانيًا" before "ثالثًا". Shown with a dotted underline; hovering shows the original |
 | SEO | Page titles and descriptions, Open Graph, `hreflang`, schema.org `ProfessionalService` using only the published address, phone, e-mail and links |
 
+## Interaction ideas taken from a reference
+
+At the owner's request the interaction ideas were inspired by the Studio D case study by Exo Ape (a 360-degree explore view, and a "scene visualizer" that moves the scene as you step through stages). Only the ideas were used: no code, images or text come from that site. Here that became:
+
+- **"استكشاف المشهد 360°" / "Explore the scene in 360°"** (hero button): the page fades out and the 3D city can be looked around by dragging (or with the arrow keys; `Esc` or the button goes back). Focus moves to the close button and the page behind is `inert`.
+- **Project stages as a visualizer**: pressing a stage highlights it and turns the camera of the city behind the page.
+
 The site stays `noindex` (it is a concept), so no sitemap is published. The hero image was already resized to 1600 px WebP (about 75 KB, down from the 2.6 MB original); the page makes no external request on load.
 
 ## Quality

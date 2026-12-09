@@ -229,6 +229,30 @@ ul{padding:0;list-style:none}
 [lang="en"] .h2,[lang="en"] .cbox-title{letter-spacing:-.01em}
 [lang="en"] .about-text,[lang="en"] .svc-intro{line-height:1.8}
 
+
+/* ---------- inspired by a Studio D (Exo Ape) case study: 360-degree explore mode and a stage "visualizer" ---------- */
+.explore svg{flex:none}
+.steps li{padding:0}
+.steps .step{display:grid;gap:.5rem;align-content:start;width:100%;height:100%;padding:3.4rem 1.1rem 1.2rem;border:0;border-radius:inherit;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background .3s}
+.steps .step:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.steps li{transition:border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.steps li:hover{transform:translateY(-3px)}
+.steps li.on{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow),0 18px 50px -14px rgba(242,185,12,.45);background:linear-gradient(170deg,rgba(242,185,12,.2),rgba(242,185,12,.04))}
+.steps li.on::before{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(242,185,12,.15),0 0 28px rgba(242,185,12,.7)}}
+.hint{margin-top:.2rem;color:var(--yellow-hi)}
+
+.explore-ui{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1rem;padding:1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 35%)}
+.explore-ui[hidden]{display:none}
+.explore-ui.drag{cursor:grabbing}
+.explore-hint{padding:.55rem 1.2rem;border:1px solid var(--edge);border-radius:999px;background:rgba(6,7,10,.78);color:#fff;font-size:1.05rem;text-align:center;line-height:1.5}
+.explore-ui .btn{cursor:pointer}
+html.exploring{overflow:hidden}
+html.exploring .notice,html.exploring .top,html.exploring main,html.exploring footer,html.exploring .fab{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility 0s .45s}
+.notice,.top,main,footer{transition:opacity .45s}
+.fab{transition:transform .25s var(--ease),opacity .45s}
+@media (prefers-reduced-motion:reduce){.steps li.on::before{animation:none}.steps li:hover{transform:none}}
+
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .cbox,.trust{grid-template-columns:1fr}

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { translate, AR } from './segments.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dict = JSON.parse(fs.readFileSync(path.join(root, 'tools/en-dict.json'), 'utf8'));
+const dict = { ...JSON.parse(fs.readFileSync(path.join(root, 'tools/en-dict.json'), 'utf8')), ...JSON.parse(fs.readFileSync(path.join(root, 'tools/en-dict-extra.json'), 'utf8')) };
 const SITE = 'https://seyofi.github.io/seyofi-masar-ebtecar/';
 const CO = 'Masar Al Ebtecar Company for Engineering Consultancy and Safety Engineering';
 
