@@ -113,12 +113,18 @@
   if (exBtn && exUi && exClose) {
     var fades = $$('.notice, .top, main, footer, .fab'), root = document.documentElement;
     var dragging = false, px = 0, py = 0, startPose = null;
+    var dayBtn = $('#explore-day');
+    var setDay = function (on) {
+      dayBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (scene()) scene().day(on);
+    };
+    dayBtn.addEventListener('click', function () { setDay(dayBtn.getAttribute('aria-pressed') !== 'true'); });
     var setExplore = function (on) {
       root.classList.toggle('exploring', on);
       exUi.hidden = !on;
       fades.forEach(function (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
       if (on) { clearSteps(); exClose.focus(); }
-      else { if (scene()) scene().look(0, 0); exBtn.focus({ preventScroll: true }); }
+      else { setDay(false); if (scene()) scene().look(0, 0); exBtn.focus({ preventScroll: true }); }
     };
     exBtn.addEventListener('click', function () { setExplore(true); });
     exClose.addEventListener('click', function () { setExplore(false); });
@@ -205,4 +211,49 @@
       f.focus();
     });
   }
+
+  /* client data: data/client.json fills the empty slots; empty values keep the "to be added by the client" placeholder.
+     Everything is written with textContent, images only from img/. */
+  (function () {
+    var en = document.documentElement.lang === 'en', base = en ? '../' : '';
+    var pick = function (v) {
+      if (v && typeof v === 'object') v = v[en ? 'en' : 'ar'];
+      return typeof v === 'string' ? v.trim() : (typeof v === 'number' ? String(v) : '');
+    };
+    var fill = function (sel, attr, src) {
+      $$(sel).forEach(function (dd) {
+        var t = pick(src && src[dd.getAttribute(attr)]);
+        if (t) { dd.textContent = t; dd.classList.remove('tbd'); }
+      });
+    };
+    var row = function (dl, label, value) {
+      if (!value) return;
+      var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = label; dd.textContent = value; d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+    };
+    var L = en ? { name: 'Project name', loc: 'Location', scope: 'Scope of work', role: 'Company role', year: 'Year of execution', card: 'Project card' }
+               : { name: 'اسم المشروع', loc: 'الموقع', scope: 'نطاق العمل', role: 'دور الشركة', year: 'سنة التنفيذ', card: 'بطاقة المشروع' };
+    fetch(base + 'data/client.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      fill('[data-field]', 'data-field', d.company);
+      fill('[data-pfield]', 'data-pfield', d.featuredProject);
+      var host = $('#more-projects'), list = Array.isArray(d.moreProjects) ? d.moreProjects : [];
+      list.forEach(function (pr) {
+        var name = pick(pr && pr.name);
+        if (!host || !name) return;
+        var card = document.createElement('div'), h3 = document.createElement('h3'), dl = document.createElement('dl');
+        card.className = 'panel pdetail'; dl.className = 'dl'; h3.textContent = name;
+        var img = typeof pr.image === 'string' && /^img\/[\w\-\/]+\.(webp|jpg|jpeg|png)$/.test(pr.image) ? pr.image : '';
+        if (img) {
+          var fig = document.createElement('img');
+          fig.src = base + img; fig.alt = pick(pr.imageAlt) || name; fig.loading = 'lazy'; fig.className = 'pimg';
+          card.appendChild(fig);
+        }
+        card.appendChild(h3);
+        row(dl, L.loc, pick(pr.location)); row(dl, L.scope, pick(pr.scope)); row(dl, L.role, pick(pr.role)); row(dl, L.year, pick(pr.year));
+        card.appendChild(dl); host.appendChild(card);
+      });
+      if (host && host.children.length) { var slot = $('#proj-slot'); if (slot) slot.hidden = true; }
+    }).catch(function () { /* offline or opened from disk: placeholders stay */ });
+  })();
 })();

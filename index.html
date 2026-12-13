@@ -242,13 +242,14 @@
         <h3>بطاقة المشروع</h3>
         <dl class="dl">
           <div><dt>اسم المشروع</dt><dd>مصنع دهانات الجزيرة</dd></div>
-          <div><dt>الموقع</dt><dd class="tbd">يُضاف من العميل</dd></div>
-          <div><dt>نطاق العمل</dt><dd class="tbd">يُضاف من العميل</dd></div>
-          <div><dt>دور الشركة</dt><dd class="tbd">يُضاف من العميل</dd></div>
-          <div><dt>سنة التنفيذ</dt><dd class="tbd">يُضاف من العميل</dd></div>
+          <div><dt>الموقع</dt><dd class="tbd" data-pfield="location">يُضاف من العميل</dd></div>
+          <div><dt>نطاق العمل</dt><dd class="tbd" data-pfield="scope">يُضاف من العميل</dd></div>
+          <div><dt>دور الشركة</dt><dd class="tbd" data-pfield="role">يُضاف من العميل</dd></div>
+          <div><dt>سنة التنفيذ</dt><dd class="tbd" data-pfield="year">يُضاف من العميل</dd></div>
         </dl>
-        <p class="slot">مكان لمشروع آخر: يُضاف بمعلومات العميل وبموافقة صاحب المشروع.</p>
+        <p class="slot" id="proj-slot">مكان لمشروع آخر: يُضاف بمعلومات العميل وبموافقة صاحب المشروع.</p>
       </div>
+      <div id="more-projects"></div>
     </div>
   </section>
 
@@ -315,10 +316,10 @@
       <div>
         <dl class="dl">
           <div><dt>التأسيس</dt><dd>جدة، 2023 م</dd></div>
-          <div><dt>السجل التجاري</dt><dd class="tbd">يُضاف من العميل</dd></div>
-          <div><dt>رقم الترخيص</dt><dd class="tbd">يُضاف من العميل</dd></div>
-          <div><dt>الرقم الضريبي</dt><dd class="tbd">يُضاف من العميل</dd></div>
-          <div><dt>ساعات العمل</dt><dd class="tbd">يُضاف من العميل</dd></div>
+          <div><dt>السجل التجاري</dt><dd class="tbd" data-field="commercialRegistration">يُضاف من العميل</dd></div>
+          <div><dt>رقم الترخيص</dt><dd class="tbd" data-field="licenseNumber">يُضاف من العميل</dd></div>
+          <div><dt>الرقم الضريبي</dt><dd class="tbd" data-field="taxNumber">يُضاف من العميل</dd></div>
+          <div><dt>ساعات العمل</dt><dd class="tbd" data-field="workingHours">يُضاف من العميل</dd></div>
         </dl>
         <p class="pdf-row"><a class="btn" href="files/masar-ebtecar-profile-ar.pdf" download>تحميل الملف التعريفي (PDF)
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -362,7 +363,10 @@
 
 <div class="explore-ui" id="explore-ui" role="group" aria-label="استكشاف المشهد ثلاثي الأبعاد" hidden>
   <p class="explore-hint">اسحب لتدور حول المشهد · الأسهم للتحريك · Esc للعودة</p>
-  <button class="btn" type="button" id="explore-close">العودة إلى الصفحة</button>
+  <div class="explore-row">
+    <button class="btn ghost" type="button" id="explore-day" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>النهار</button>
+    <button class="btn" type="button" id="explore-close">العودة إلى الصفحة</button>
+  </div>
 </div>
 
 <a class="fab" href="https://api.whatsapp.com/send/?phone=%2B966555588065&amp;text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="واتساب"><img src="img/ico-whatsapp.webp" alt="" width="28" height="28"></a>

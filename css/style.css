@@ -208,6 +208,8 @@ ul{padding:0;list-style:none}
 .dl>div{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .dl dt{min-width:9rem;font-weight:700;color:var(--yellow-hi)}
 .dl dd{margin:0;color:#fff}
+.pimg{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-bottom:1rem}
+#more-projects:empty{display:none}
 .slot{margin-top:1.3rem;padding:.95rem 1.1rem;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
 
 .trust{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.4rem,4vw,3.2rem);align-items:start;margin-bottom:clamp(2rem,5vw,3.5rem)}
@@ -247,6 +249,9 @@ ul{padding:0;list-style:none}
 .explore-ui.drag{cursor:grabbing}
 .explore-hint{padding:.55rem 1.2rem;border:1px solid var(--edge);border-radius:999px;background:rgba(6,7,10,.78);color:#fff;font-size:1.05rem;text-align:center;line-height:1.5}
 .explore-ui .btn{cursor:pointer}
+.explore-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+.explore-ui .btn.ghost{background:rgba(6,7,10,.82)}
+.explore-ui .btn.ghost:hover,.explore-ui .btn.ghost[aria-pressed="true"]{background:var(--yellow);color:#000}
 html.exploring{overflow:hidden}
 html.exploring .notice,html.exploring .top,html.exploring main,html.exploring footer,html.exploring .fab{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility 0s .45s}
 .notice,.top,main,footer{transition:opacity .45s}

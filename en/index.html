@@ -242,13 +242,14 @@
         <h3>Project card</h3>
         <dl class="dl">
           <div><dt>Project name</dt><dd>Al-Jazeera Paints Factory</dd></div>
-          <div><dt>Location</dt><dd class="tbd">To be added by the client</dd></div>
-          <div><dt>Scope of work</dt><dd class="tbd">To be added by the client</dd></div>
-          <div><dt>Company role</dt><dd class="tbd">To be added by the client</dd></div>
-          <div><dt>Year of execution</dt><dd class="tbd">To be added by the client</dd></div>
+          <div><dt>Location</dt><dd class="tbd" data-pfield="location">To be added by the client</dd></div>
+          <div><dt>Scope of work</dt><dd class="tbd" data-pfield="scope">To be added by the client</dd></div>
+          <div><dt>Company role</dt><dd class="tbd" data-pfield="role">To be added by the client</dd></div>
+          <div><dt>Year of execution</dt><dd class="tbd" data-pfield="year">To be added by the client</dd></div>
         </dl>
-        <p class="slot">Space for another project: to be added with the client’s information and with the project owner’s consent.</p>
+        <p class="slot" id="proj-slot">Space for another project: to be added with the client’s information and with the project owner’s consent.</p>
       </div>
+      <div id="more-projects"></div>
     </div>
   </section>
 
@@ -315,10 +316,10 @@
       <div>
         <dl class="dl">
           <div><dt>Founded</dt><dd>Jeddah, 2023</dd></div>
-          <div><dt>Commercial registration</dt><dd class="tbd">To be added by the client</dd></div>
-          <div><dt>Licence number</dt><dd class="tbd">To be added by the client</dd></div>
-          <div><dt>Tax number</dt><dd class="tbd">To be added by the client</dd></div>
-          <div><dt>Working hours</dt><dd class="tbd">To be added by the client</dd></div>
+          <div><dt>Commercial registration</dt><dd class="tbd" data-field="commercialRegistration">To be added by the client</dd></div>
+          <div><dt>Licence number</dt><dd class="tbd" data-field="licenseNumber">To be added by the client</dd></div>
+          <div><dt>Tax number</dt><dd class="tbd" data-field="taxNumber">To be added by the client</dd></div>
+          <div><dt>Working hours</dt><dd class="tbd" data-field="workingHours">To be added by the client</dd></div>
         </dl>
         <p class="pdf-row"><a class="btn" href="../files/masar-ebtecar-profile-en.pdf" download>Download the company profile (PDF)
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -362,7 +363,10 @@
 
 <div class="explore-ui" id="explore-ui" role="group" aria-label="Exploring the 3D scene" hidden>
   <p class="explore-hint">Drag to look around · Arrow keys to move · Esc to go back</p>
-  <button class="btn" type="button" id="explore-close">Back to the page</button>
+  <div class="explore-row">
+    <button class="btn ghost" type="button" id="explore-day" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Daytime</button>
+    <button class="btn" type="button" id="explore-close">Back to the page</button>
+  </div>
 </div>
 
 <a class="fab" href="https://api.whatsapp.com/send/?phone=%2B966555588065&amp;text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="../img/ico-whatsapp.webp" alt="" width="28" height="28"></a>

@@ -24,7 +24,7 @@
     '#else',
     'precision mediump float;',
     '#endif',
-    'uniform vec2 R;uniform float T;uniform float S;uniform vec2 M;uniform vec2 L;',
+    'uniform vec2 R;uniform float T;uniform float S;uniform vec2 M;uniform vec2 L;uniform float D;',
     'const float CELL=5.0;',
     'const vec3 Y=vec3(.949,.725,.047);',
     'vec3 gC;vec3 gB;float gH;',
@@ -66,7 +66,7 @@
     '    if(t>115.)break;',
     '    t+=d*.9;',
     '  }',
-    '  vec3 sky=mix(vec3(.014,.016,.024),vec3(.2,.13,.02),pow(1.-clamp(rd.y,0.,1.),6.));',
+    '  vec3 sky=mix(mix(vec3(.014,.016,.024),vec3(.2,.13,.02),pow(1.-clamp(rd.y,0.,1.),6.)),mix(vec3(.5,.58,.68),vec3(.97,.89,.68),pow(1.-clamp(rd.y,0.,1.),4.)),D);',
     '  vec3 col=sky;',
     '  if(hit>.5){',
     '    vec3 p=ro+rd*t;',
@@ -79,7 +79,7 @@
     '      float l2=1.-smoothstep(0.,.02,min(g2.x,g2.y));',
     '      float rr=length(p.xz-ro.xz);',
     '      float ring=pow(max(0.,sin(rr*.22-T*1.4)),16.)*exp(-rr*.03);',
-    '      col=vec3(.013,.014,.018)+Y*(line*.55+l2*.07*exp(-t*.08)+ring*.55)*exp(-t*.012);',
+    '      col=mix(vec3(.013,.014,.018),vec3(.34,.33,.31),D)+Y*(line*.55+l2*.07*exp(-t*.08)+ring*.55)*exp(-t*.012)*mix(1.,.8,D);',
     '    }else{',
     '      vec2 k=vec2(1.,-1.)*.5773;',
     '      vec3 n=normalize(k.xyy*city(p+k.xyy*.01)+k.yyx*city(p+k.yyx*.01)+k.yxy*city(p+k.yxy*.01)+k.xxx*city(p+k.xxx*.01));',
@@ -96,20 +96,20 @@
     '      float lit=step(.82,rnd)*(.5+.5*sin(T*.7+rnd*40.))*wfd;win=mix(1.,win,wfd);',
     '      vec3 L=normalize(vec3(.55,.75,-.35));',
     '      float dif=max(dot(n,L),0.);',
-    '      col=vec3(.06,.065,.082)*(.4+dif*1.6)+vec3(.014,.017,.026)*(n.y*.5+.5);',
+    '      col=mix(vec3(.06,.065,.082),vec3(.5,.51,.54),D)*(.4+dif*mix(1.6,1.1,D))+mix(vec3(.014,.017,.026),vec3(.15,.16,.19),D)*(n.y*.5+.5);',
     '      col*=mix(1.,.55+.45*win,side);',
-    '      col+=mix(Y,vec3(1.,.86,.55),rnd)*lit*side*win*.42;',
+    '      col+=mix(Y,vec3(1.,.86,.55),rnd)*lit*side*win*.42*(1.-D);',
     '      col+=Y*pow(1.-max(dot(n,-rd),0.),3.)*.05;',
     '      float top=step(.5,n.y);',
     '      col+=Y*edge*(1.05+top*.6);',
-    '      if(gC.y>9.)col+=Y*top*.32*(.5+.5*sin(T*2.+gH*30.));',
+    '      if(gC.y>9.)col+=Y*top*.32*(.5+.5*sin(T*2.+gH*30.))*(1.-D);',
     '    }',
     '    float fog=1.-exp(-t*.026);',
-    '    col=mix(col,vec3(.115,.077,.014),fog);',
+    '    col=mix(col,mix(vec3(.115,.077,.014),vec3(.88,.82,.66),D),fog);',
     '  }',
-    '  col+=Y*glow*.5;',
+    '  col+=Y*glow*.5*(1.-.75*D);',
     '  vec2 vq=fc/R-.5;',
-    '  col*=1.-.85*dot(vq,vq);',
+    '  col*=1.-mix(.85,.3,D)*dot(vq,vq);',
     '  col+=(hash(fc+fract(T))-.5)/200.;',
     '  gl_FragColor=vec4(col,1.);',
     '}'
@@ -138,11 +138,12 @@
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var uR = gl.getUniformLocation(prog, 'R'), uT = gl.getUniformLocation(prog, 'T'),
-      uS = gl.getUniformLocation(prog, 'S'), uM = gl.getUniformLocation(prog, 'M'), uL = gl.getUniformLocation(prog, 'L');
+      uS = gl.getUniformLocation(prog, 'S'), uM = gl.getUniformLocation(prog, 'M'), uL = gl.getUniformLocation(prog, 'L'), uD = gl.getUniformLocation(prog, 'D');
 
   var scale = reduced ? 0.8 : (coarse ? 0.55 : 0.7);
   var minScale = 0.3;
   var tgtS = 0, curS = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+  var dayNow = 0, dayTgt = 0;
   var ly = 0, lp = 0, tly = 0, tlp = 0; /* look direction (yaw, pitch): 360-degree explore mode and stage focus */
   var t0 = performance.now(), last = t0, ema = 16, slow = 0, raf = 0;
 
@@ -162,6 +163,7 @@
     gl.uniform1f(uS, S);
     gl.uniform2f(uM, mx, my);
     gl.uniform2f(uL, ly, lp);
+    gl.uniform1f(uD, dayNow);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function frame(now) {
@@ -175,6 +177,7 @@
     my += (tmy - my) * (1 - Math.exp(-dt * 3));
     ly += (tly - ly) * (1 - Math.exp(-dt * 4.5));
     lp += (tlp - lp) * (1 - Math.exp(-dt * 4.5));
+    dayNow += (dayTgt - dayNow) * (1 - Math.exp(-dt * 2.2));
     draw((now - t0) / 1000 + 4, curS);
     raf = requestAnimationFrame(frame);
   }
@@ -194,7 +197,8 @@
   window.MasarScene = {
     look: function (y, p) { tly = y; tlp = Math.max(-0.6, Math.min(0.6, p || 0)); if (reduced) { ly = tly; lp = tlp; draw(3, 0.12); } },
     nudge: function (dy, dp) { tly += dy; tlp = Math.max(-0.6, Math.min(0.6, tlp + dp)); if (reduced) { ly = tly; lp = tlp; draw(3, 0.12); } },
-    pose: function () { return { yaw: tly, pitch: tlp }; }
+    day: function (on) { dayTgt = on ? 1 : 0; if (reduced) { dayNow = dayTgt; draw(3, 0.12); } },
+    pose: function () { return { yaw: tly, pitch: tlp, day: dayTgt }; }
   };
   window.__sceneDraw = function (T, S) { resize(); draw(T, S); }; /* hook for screenshots */
   resize();
